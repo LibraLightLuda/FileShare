@@ -40,10 +40,13 @@ jobs:
         uses: actions/configure-pages@v4
         
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ format('github-pages-{0}-{1}', github.run_id, github.run_attempt) }}
           path: './dist'
           
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ format('github-pages-{0}-{1}', github.run_id, github.run_attempt) }}
